@@ -69,6 +69,7 @@ function storageFalso(inicial = {}) {
   return {
     getItem: (k) => (k in dados ? dados[k] : null),
     setItem: (k, v) => { dados[k] = String(v); },
+    removeItem: (k) => { delete dados[k]; },
     dados,
   };
 }
@@ -95,6 +96,38 @@ test('armazem com storage que falha', () => {
   assert.equal(nulo.guardar('y', 1), true);
   const lixo = criarArmazem(storageFalso({ [CHAVE_RECORDES]: '{nao e json' }));
   assert.equal(lixo.melhor('x'), 0);
+});
+
+test('armazem apagarTudo limpa os recordes', () => {
+  const st = storageFalso({ [CHAVE_RECORDES]: JSON.stringify({ x: 3, y: 2 }) });
+  const a = criarArmazem(st);
+  assert.equal(a.melhor('x'), 3);
+  a.apagarTudo();
+  assert.equal(a.melhor('x'), 0);
+  assert.equal(a.melhor('y'), 0);
+  assert.equal(CHAVE_RECORDES in st.dados, false, 'remove a chave do storage');
+  assert.equal(criarArmazem(st).melhor('x'), 0, 'um armazem novo tambem nao ve nada');
+});
+
+test('armazem apagarTudo sem storage ou com storage que falha', () => {
+  const nulo = criarArmazem(null);
+  nulo.guardar('x', 2);
+  assert.doesNotThrow(() => nulo.apagarTudo());
+  assert.equal(nulo.melhor('x'), 0);
+  const mau = { getItem() { return null; }, setItem() {}, removeItem() { throw new Error('bloqueado'); } };
+  const a = criarArmazem(mau);
+  a.guardar('x', 2);
+  assert.doesNotThrow(() => a.apagarTudo());
+  assert.equal(a.melhor('x'), 0);
+});
+
+test('armazem guardar funciona depois de apagarTudo', () => {
+  const st = storageFalso({ [CHAVE_RECORDES]: JSON.stringify({ x: 3 }) });
+  const a = criarArmazem(st);
+  a.apagarTudo();
+  assert.equal(a.guardar('x', 1), true, 'um recorde baixo volta a contar');
+  assert.equal(a.melhor('x'), 1);
+  assert.deepEqual(JSON.parse(st.dados[CHAVE_RECORDES]), { x: 1 });
 });
 
 test('estaDesbloqueado', () => {

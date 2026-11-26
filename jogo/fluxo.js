@@ -93,7 +93,33 @@ async function ativarMovimento() {
   atualizarGiro();
 }
 
+// Recomeçar estrelas: pede confirmação no próprio painel, sem janelas do navegador.
+function prepararApagarEstrelas() {
+  const botao = $('btnApagarEstrelas');
+  const caixa = $('confirmarApagar');
+  const nota = $('notaApagar');
+  const fecharConfirmacao = () => {
+    caixa.hidden = true;
+    botao.hidden = false;
+    botao.focus();
+  };
+  botao.addEventListener('click', () => {
+    botao.hidden = true;
+    caixa.hidden = false;
+    nota.hidden = true;
+  });
+  $('btnNaoApagar').addEventListener('click', fecharConfirmacao);
+  $('btnSimApagar').addEventListener('click', () => {
+    armazem.apagarTudo();
+    desenharMenu();
+    fecharConfirmacao();
+    nota.textContent = 'Estrelas apagadas. Começa outra vez!';
+    nota.hidden = false;
+  });
+}
+
 function prepararDefinicoes() {
+  prepararApagarEstrelas();
   $('optSom').addEventListener('change', (ev) => aplicarSom(ev.target.checked));
   $('btnSomHud').addEventListener('click', () => aplicarSom(!som.ligado));
   aplicarSom(som.ligado);

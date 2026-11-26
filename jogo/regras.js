@@ -79,6 +79,14 @@ export function criarArmazem(storage) {
       }
       return true;
     },
+    apagarTudo() {
+      dados = {};
+      try {
+        if (storage) storage.removeItem(CHAVE_RECORDES);
+      } catch {
+        // Sem armazenamento: só se apaga o que está em memória.
+      }
+    },
   };
 }
 

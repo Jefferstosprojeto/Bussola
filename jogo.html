@@ -102,6 +102,11 @@
   .interruptor input{width:20px;height:20px;accent-color:var(--verde)}
   .nota{margin:0;font-size:13px;color:var(--tinta-suave)}
   .creditos{font-size:12px;color:var(--tinta-suave)}
+  .apagar-estrelas{display:grid;gap:8px;justify-items:start}
+  .confirmar-apagar{border:1px solid var(--linha);border-radius:12px;padding:10px;background:var(--superficie)}
+  .confirmar-apagar[hidden]{display:none}
+  .confirmar-apagar p{margin:0;font-size:1rem;line-height:1.45;color:var(--tinta)}
+  .confirmar-apagar .botoes{flex-wrap:wrap}
   .hud-som{pointer-events:auto;position:absolute;top:max(12px,env(safe-area-inset-top));left:calc(max(12px,env(safe-area-inset-left)) + 96px);width:44px;height:44px;display:grid;place-items:center;background:rgba(10,35,24,.72);color:#fff;border:none;border-radius:999px;cursor:pointer}
   .hud-som svg{width:20px;height:20px}
   .hud-som .risco{display:none}
@@ -155,6 +160,17 @@
       <label class="interruptor" id="linhaGiro" hidden><input type="checkbox" id="optGiro"><span>Olhar com o telemóvel</span></label>
       <button type="button" class="btn-fantasma" id="btnAtivarMovimento" hidden>Ativar movimento</button>
       <p class="nota" id="notaGiro" hidden></p>
+      <div class="apagar-estrelas">
+        <button type="button" class="btn-fantasma" id="btnApagarEstrelas">Recomeçar estrelas</button>
+        <div class="confirmar-apagar" id="confirmarApagar" hidden>
+          <p>Apagar todas as estrelas? Os cenários voltam a ficar fechados.</p>
+          <div class="botoes">
+            <button type="button" class="btn-primario" id="btnSimApagar">Sim, apagar</button>
+            <button type="button" class="btn-fantasma" id="btnNaoApagar">Cancelar</button>
+          </div>
+        </div>
+        <p class="nota" id="notaApagar" role="status" hidden></p>
+      </div>
       <a class="creditos" href="jogo/sons/LICENCAS.txt" target="_blank" rel="noopener">Créditos dos sons</a>
     </div>
   </div>
